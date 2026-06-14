@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Portfolio</title>
+
+  <!-- Internal CSS: all styles stay inside this HTML file -->
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --text: #c9d1d9;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.18);
+      --border: #30363d;
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, rgba(88, 166, 255, 0.15), transparent 28%),
+                  linear-gradient(180deg, #0d1117 0%, #05080d 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .page {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header {
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: rgba(14, 19, 27, 0.85);
+      box-shadow: 0 24px 60px var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero {
+      display: grid;
+      gap: 22px;
+    }
+
+    .hero-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 999px;
+      border: 2px solid rgba(88, 166, 255, 0.85);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 4rem);
+      letter-spacing: -0.04em;
+      color: #ffffff;
+    }
+
+    .hero p {
+      max-width: 720px;
+      font-size: 1.05rem;
+      color: #b8c2d0;
+      margin-bottom: 24px;
+    }
+
+    .hero p.subheading {
+      font-style: italic;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, rgba(88, 166, 255, 0.95), rgba(45, 123, 255, 0.85));
+      color: white;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-weight: 600;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(88, 166, 255, 0.25);
+    }
+
+    section {
+      margin-top: 40px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: rgba(10, 14, 19, 0.95);
+      backdrop-filter: blur(14px);
+    }
+
+    section + section {
+      margin-top: 24px;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: 1.5rem;
+      color: #ffffff;
+    }
+
+    section ul {
+      margin: 14px 0 0 1.3rem;
+      color: #c0cad5;
+      list-style-position: inside;
+      line-height: 1.7;
+    }
+
+    section ul li {
+      margin-top: 10px;
+    }
+
+    .skills-list,
+    .project-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .skill,
+    .project {
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(20, 27, 36, 0.85);
+    }
+
+    .skill span,
+    .project span {
+      display: block;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project p {
+      margin-top: 10px;
+      color: #c0cad5;
+    }
+
+    .contact {
+      display: grid;
+      gap: 18px;
+      font-size: 1rem;
+    }
+
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer {
+      margin-top: 36px;
+      text-align: center;
+      color: #8b98a8;
+      font-size: 0.95rem;
+    }
+
+    @media (min-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+    }
+
+    /* Background aircraft with radar behind it */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10000; /* bring radar and background scene above page content */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Radar (behind the aircraft) */
+    .bg-radar {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.28; /* increased opacity */
+      z-index: 999; /* bring radar above page content */
+      pointer-events: none;
+    }
+
+    .radar-background {
+      width: 100%;
+      height: 100%;
+      border: 2px solid rgba(88,166,255,0.56);
+      border-radius: 50%;
+      position: relative;
+      background: radial-gradient(circle, rgba(88, 166, 255, 0.035) 0%, rgba(88, 166, 255, 0.01) 100%);
+    }
+
+    .radar-ring { position: absolute; border: 1px solid rgba(88,166,255,0.48); border-radius: 50%; top:50%; left:50%; transform: translate(-50%,-50%); }
+    .radar-ring-1 { width: 66%; height: 66%; }
+    .radar-ring-2 { width: 44%; height: 44%; }
+    .radar-ring-3 { width: 22%; height: 22%; }
+
+    .radar-center { position:absolute; width:6px; height:6px; background: rgba(88,166,255,0.9); border-radius:50%; top:50%; left:50%; transform: translate(-50%,-50%); box-shadow:0 0 12px rgba(88,166,255,0.6); }
+
+    /* Radar sweep as a cone-shaped wedge using conic-gradient */
+    .radar-sweep {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      animation: radarSweep 5s linear infinite;
+      border-radius: 50%;
+      /* cone wedge: more translucent and fades radially toward the arc */
+      background: conic-gradient(
+        rgba(88,166,255,0.50) 0deg 8deg,
+        rgba(88,166,255,0.22) 8deg 20deg,
+        rgba(88,166,255,0) 20deg 360deg
+      );
+      filter: blur(0.6px);
+      mix-blend-mode: screen;
+      /* radial mask to fade the wedge toward the circumference (arc) */
+      -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 65%, rgba(0,0,0,0) 100%);
+      mask-image: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 65%, rgba(0,0,0,0) 100%);
+    }
+
+    @keyframes radarSweep { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+
+    .radar-blip { position:absolute; width:10px; height:10px; background: rgba(88,166,255,0.95); border-radius:50%; box-shadow:0 0 8px rgba(88,166,255,0.6); }
+    .radar-blip.b1 { top:28%; left:62%; animation: blipPulse 2.2s ease-in-out infinite; }
+    .radar-blip.b2 { top:60%; left:38%; animation: blipPulse 2.6s ease-in-out infinite; animation-delay:0.4s; }
+    .radar-blip.b3 { top:44%; left:52%; animation: blipPulse 2.8s ease-in-out infinite; animation-delay:0.9s; }
+
+    @keyframes blipPulse { 0%,100% { opacity:0.6; } 50% { opacity:1; } }
+
+    /* large aircraft removed per request */
+  </style>
+</head>
+<body>
+  <!-- Background aircraft with radar behind it -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-radar">
+      <div class="radar-background">
+        <div class="radar-ring radar-ring-1"></div>
+        <div class="radar-ring radar-ring-2"></div>
+        <div class="radar-ring radar-ring-3"></div>
+        <div class="radar-sweep"></div>
+        <div class="radar-blip b1"></div>
+        <div class="radar-blip b2"></div>
+        <div class="radar-blip b3"></div>
+        <div class="radar-center"></div>
+      </div>
+    </div>
+
+    <!-- Aircraft removed; radar remains -->
+  </div>
+
+  <div class="page">
+    <!-- Header section with your name and short intro -->
+    <header>
+      <div class="hero">
+        <div class="hero-header">
+          <div class="hero-avatar">
+            <img src="https://media.licdn.com/dms/image/v2/D5603AQEoxGVIPT1Q8A/profile-displayphoto-scale_200_200/B56Z7ALbqdKsAc-/0/1781340684494?e=2147483647&v=beta&t=Sn4cMFp-fKpJbMQtqp9J0qGa93hjRTglEnEtUWPje7Q" alt="Disha Mohapatra profile photo" />
+          </div>
+          <div>
+            <p style="color: var(--accent); text-transform: uppercase; letter-spacing: 0.25em; font-size: 0.85rem;">Personal Portfolio</p>
+            <h1>Hi! I am Disha Mohapatra</h1>
+            <p class="subheading">and this is the site where I show who I am, what I do, what I enjoy and how to reach out to me..</p>
+            <div class="buttons">
+              <a class="button" href="#contact">Contact</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About section: tell visitors a little about yourself -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I work at the intersection of aerospace and management, blending operational insight with strategic business thinking.</p>
+      <p>My background includes a bachelor’s in aerospace engineering from KiiT University, a HAL internship with aviation business projects, and ongoing MBA-BM studies at XIMB (2026–28).</p>
+      <ul>
+        <li><strong>Leadership:</strong> startup, HR, and operations experience.</li>
+        <li><strong>Aviation business:</strong> Air India strategy and avionics data analysis.</li>
+        <li><strong>Creative strategy:</strong> branding, content, and cultural startups.</li>
+      </ul>
+    </section>
+
+    <!-- Background section: personal education and origins -->
+    <section id="background">
+      <h2>Background</h2>
+      <ul>
+        <li><strong>Hometown:</strong> Bhubaneswar</li>
+        <li><strong>Schooling:</strong> Class 10 - DAV Balasore; Class 12 - Mother's Public School, Bhubaneswar</li>
+        <li><strong>Undergraduation:</strong> B.Tech in Aerospace Engineering, KIIT DU</li>
+        <li><strong>Postgraduation:</strong> MBA-BM, XIM Bhubaneswar <em>(pursuing)</em></li>
+      </ul>
+    </section>
+
+    <!-- Hobbies and Interests -->
+    <section id="hobbies">
+      <h2>Hobbies & Interests</h2>
+      <p style="font-style: italic;">
+        In love with healthy cooking these days. Really enjoys tandoor and airfried items. Does painting for therapy. Feels dancing is fun. A paranormal enthusiast.
+      </p>
+    </section>
+
+    <!-- Skills section: list your strengths in a simple format -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-list">
+        <div class="skill"><span>Aerospace</span>Engineering ethics, systems thinking, and aviation insights.</div>
+        <div class="skill"><span>Management</span>Leadership, HR experience, and startup operations.</div>
+        <div class="skill"><span>Business</span>Branding, marketing, and strategic planning.</div>
+      </div>
+    </section>
+
+    <!-- Projects section: show examples of work or ideas -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project-list">
+        <div class="project">
+          <span>Crash Data Analysis</span>
+          <p>Completed a solo project in 2025 that analysed aviation disasters and incidents' data and proposed solutions with prototypes with avionics as the strong focus.</p>
+        </div>
+        <div class="project">
+          <span>Air India Business Project</span>
+          <p>Did a case study of Air India's challenges pre and post reprivatization and made suggestions for solving the issues associated with the same.</p>
+        </div>
+        <div class="project">
+          <span>Phoenix Entertainment and Labels</span>
+          <p>Built a startup from 2020-2023 to promote Indian culture through music and dance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact section: let people know how to reach you -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact">
+        <p>Email: <a href="mailto:dishamohapatra1711@gmail.com">dishamohapatra1711@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/disha-mohapatra-416b21203/" target="_blank" rel="noreferrer">linkedin.com/in/disha-mohapatra-416b21203</a></p>
+      </div>
+    </section>
+
+    <!-- Footer note: small detail at the bottom of the page -->
+    <div class="footer" style="font-size: 1.1rem;">
+      <strong><em>To the Higher Heights...</em></strong>
+    </div>
+  </div>
+
+  <!-- Internal JavaScript: adds a simple page greeting in the console -->
+  <script>
+    // Show a friendly message for developers opening the browser console.
+    const user = 'Visitor';
+    console.log(`Welcome, ${user}! This page uses one HTML file with inline CSS and JavaScript.`);
+  </script>
+</body>
+</html>
